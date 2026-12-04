@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExpenseTrack – Finanztracker</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js wird aus dem Internet geladen (feste Version) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>ExpenseTrack</h1>
+    <div class="tools">
+      <label class="field inline">Monat
+        <input type="month" id="month">
+      </label>
+      <button type="button" id="exportMonth" class="ghost">CSV: dieser Monat</button>
+      <button type="button" id="exportAll" class="ghost">CSV: alles</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel budget" aria-labelledby="budgetTitle">
+      <h2 id="budgetTitle">Budget</h2>
+      <p class="budget-text" id="budgetText"></p>
+      <div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="gauge">
+        <div class="gauge-fill" id="gaugeFill"></div>
+      </div>
+      <p class="muted" id="budgetHint"></p>
+      <form id="budgetForm" class="row">
+        <label class="field">Monatsbudget
+          <input type="number" id="budgetInput" min="0" step="0.01" inputmode="decimal" placeholder="z. B. 2000">
+        </label>
+        <button type="submit">Budget speichern</button>
+      </form>
+    </section>
+
+    <section class="summary" aria-label="Zusammenfassung">
+      <div class="panel"><span class="muted">Einnahmen</span><strong id="sumIncome" class="income"></strong></div>
+      <div class="panel"><span class="muted">Ausgaben</span><strong id="sumExpense" class="expense"></strong></div>
+      <div class="panel"><span class="muted">Saldo</span><strong id="sumBalance"></strong></div>
+    </section>
+
+    <section class="panel" aria-labelledby="addTitle">
+      <h2 id="addTitle">Neue Buchung</h2>
+      <form id="txForm" class="grid-form">
+        <fieldset class="switch">
+          <legend class="sr">Art der Buchung</legend>
+          <label><input type="radio" name="type" value="expense" checked> Ausgabe</label>
+          <label><input type="radio" name="type" value="income"> Einnahme</label>
+        </fieldset>
+        <label class="field">Betrag
+          <input type="number" id="amount" min="0.01" step="0.01" inputmode="decimal" required>
+        </label>
+        <label class="field">Kategorie
+          <select id="category" required></select>
+        </label>
+        <label class="field">Datum
+          <input type="date" id="date" required>
+        </label>
+        <label class="field wide">Beschreibung (optional)
+          <input type="text" id="note" maxlength="80">
+        </label>
+        <button type="submit">Buchung speichern</button>
+      </form>
+    </section>
+
+    <section class="charts">
+      <div class="panel">
+        <h2>Ausgaben nach Kategorie</h2>
+        <div class="chart-box"><canvas id="pieChart"></canvas></div>
+        <p class="muted empty" id="pieEmpty" hidden>Für diesen Monat gibt es noch keine Ausgaben.</p>
+      </div>
+      <div class="panel">
+        <h2>Die letzten 6 Monate</h2>
+        <div class="chart-box"><canvas id="barChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="listTitle">
+      <h2 id="listTitle">Buchungen im gewählten Monat</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Datum</th><th>Kategorie</th><th>Beschreibung</th><th class="num">Betrag</th><th></th></tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+      <p class="muted empty" id="listEmpty" hidden>
+        Noch keine Buchungen in diesem Monat. Erfasse oben deine erste Buchung
+        oder <button type="button" id="demoBtn" class="link">lade Beispieldaten</button>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="muted">Deine Daten bleiben nur in diesem Browser gespeichert (LocalStorage).</footer>
+</body>
+</html>
